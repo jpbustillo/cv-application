@@ -11,7 +11,7 @@ function createEmptyExperience() {
     endDate: "",
     location: "",
     description: "",
-    hidden: "false",
+    hidden: false,
   };
 }
 

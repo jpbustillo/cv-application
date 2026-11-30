@@ -55,7 +55,7 @@ function App() {
   function toggleExperienceHidden(id) {
     setExperience((prev) => 
       prev.map((item) =>
-        item.id !== id ? { ...item, hidden: !item.hidden } : item
+        item.id === id ? { ...item, hidden: !item.hidden } : item
       )
     )
   }
