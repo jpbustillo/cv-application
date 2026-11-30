@@ -15,7 +15,14 @@ function createEmptyExperience() {
   };
 }
 
-function Experience({ entries, onSave, onDelete, onToggleHidden }) {
+function Experience({
+  entries,
+  onSave,
+  onDelete,
+  onToggleHidden,
+  isOpen,
+  onToggle,
+}) {
   const [editingEntry, setEditingEntry] = useState(null);
 
   function handleSave(entry) {
@@ -30,38 +37,46 @@ function Experience({ entries, onSave, onDelete, onToggleHidden }) {
 
   return (
     <section className="experience">
-      <h2>Experience</h2>
+      <h2>
+        <button type="button" onClick={onToggle} aria-expanded={isOpen}>
+          Experience
+        </button>
+      </h2>
 
-      {editingEntry ? (
-        <ExperienceForm
-          entry={editingEntry}
-          onSave={handleSave}
-          onCancel={() => setEditingEntry(null)}
-          onDelete={handleDelete}
-        />
-      ) : (
-        <>
-          <ul>
-            {entries.map((entry) => (
-              <li key={entry.id}>
-                <span>{entry.company}</span>
-                <button type="button" onClick={() => setEditingEntry(entry)}>
-                  Edit
-                </button>
-                <button type="button" onClick={() => onToggleHidden(entry.id)}>
-                  {entry.hidden ? "Show" : "Hide"}
-                </button>
-              </li>
-            ))}
-          </ul>
-          <button
-            type="button"
-            onClick={() => setEditingEntry(createEmptyExperience())}
-          >
-            + Experience
-          </button>
-        </>
-      )}
+      {isOpen &&
+        (editingEntry ? (
+          <ExperienceForm
+            entry={editingEntry}
+            onSave={handleSave}
+            onCancel={() => setEditingEntry(null)}
+            onDelete={handleDelete}
+          />
+        ) : (
+          <>
+            <ul>
+              {entries.map((entry) => (
+                <li key={entry.id}>
+                  <span>{entry.company}</span>
+                  <button type="button" onClick={() => setEditingEntry(entry)}>
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onToggleHidden(entry.id)}
+                  >
+                    {entry.hidden ? "Show" : "Hide"}
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              onClick={() => setEditingEntry(createEmptyExperience())}
+            >
+              + Experience
+            </button>
+          </>
+        ))}
     </section>
   );
 }

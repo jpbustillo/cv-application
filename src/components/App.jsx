@@ -14,6 +14,11 @@ function App() {
   });
   const [education, setEducation] = useState([]);
   const [experience, setExperience] = useState([]);
+  const [openSection, setOpenSection] = useState(null);
+
+  function toggleSection(name) {
+    setOpenSection((prev) => (prev === name ? null : name));
+  }
 
   function updateGeneralInfo(field, value) {
     setGeneralInfo((prev) => ({ ...prev, [field]: value }));
@@ -52,12 +57,16 @@ function App() {
         onSave={saveEducation}
         onDelete={deleteEducation}
         onToggleHidden={toggleEducationHidden}
+        isOpen={openSection === "education"}
+        onToggle={() => toggleSection("education")}
       />
       <Experience
         entries={experience}
         onSave={saveExperience}
         onDelete={deleteExperience}
         onToggleHidden={toggleExperienceHidden}
+        isOpen={openSection === "experience"}
+        onToggle={() => toggleSection("experience")}
       />
     </main>
   );

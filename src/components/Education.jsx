@@ -14,7 +14,14 @@ function createEmptyEducation() {
   };
 }
 
-function Education({ entries, onSave, onDelete, onToggleHidden }) {
+function Education({
+  entries,
+  onSave,
+  onDelete,
+  onToggleHidden,
+  isOpen,
+  onToggle,
+}) {
   const [editingEntry, setEditingEntry] = useState(null);
 
   function handleSave(entry) {
@@ -29,39 +36,47 @@ function Education({ entries, onSave, onDelete, onToggleHidden }) {
 
   return (
     <section className="education">
-      <h2>Education</h2>
+      <h2>
+        <button type="button" onClick={onToggle} aria-expanded={isOpen}>
+          Education
+        </button>
+      </h2>
 
-      {editingEntry ? (
-        <EducationForm
-          entry={editingEntry}
-          onSave={handleSave}
-          onCancel={() => setEditingEntry(null)}
-          onDelete={handleDelete}
-        />
-      ) : (
-        <>
-          <ul>
-            {entries.map((entry) => (
-              <li key={entry.id}>
-                <span>{entry.school}</span>
-                <button type="button" onClick={() => setEditingEntry(entry)}>
-                  Edit
-                </button>
-                <button type="button" onClick={() => onToggleHidden(entry.id)}>
-                  {entry.hidden ? "Show" : "Hide"}
-                </button>
-              </li>
-            ))}
-          </ul>
+      {isOpen &&
+        (editingEntry ? (
+          <EducationForm
+            entry={editingEntry}
+            onSave={handleSave}
+            onCancel={() => setEditingEntry(null)}
+            onDelete={handleDelete}
+          />
+        ) : (
+          <>
+            <ul>
+              {entries.map((entry) => (
+                <li key={entry.id}>
+                  <span>{entry.school}</span>
+                  <button type="button" onClick={() => setEditingEntry(entry)}>
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onToggleHidden(entry.id)}
+                  >
+                    {entry.hidden ? "Show" : "Hide"}
+                  </button>
+                </li>
+              ))}
+            </ul>
 
-          <button
-            type="button"
-            onClick={() => setEditingEntry(createEmptyEducation())}
-          >
-            + Education
-          </button>
-        </>
-      )}
+            <button
+              type="button"
+              onClick={() => setEditingEntry(createEmptyEducation())}
+            >
+              + Education
+            </button>
+          </>
+        ))}
     </section>
   );
 }
