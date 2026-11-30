@@ -1,106 +1,67 @@
 import { useState } from "react";
+import ExperienceForm from "./ExperienceForm";
 import "../styles/Experience.css";
 
-function Experience() {
-  const [experience, setExperience] = useState({
+function createEmptyExperience() {
+  return {
+    id: crypto.randomUUID(),
     company: "",
     position: "",
-    responsibilities: "",
-    dateFrom: "",
-    dateUntil: "",
-  });
-  const [isEditing, setIsEditing] = useState(true);
+    startDate: "",
+    endDate: "",
+    location: "",
+    description: "",
+    hidden: false,
+  };
+}
 
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setExperience({ ...experience, [name]: value });
+function Experience({ entries, onSave, onDelete, onToggleHidden }) {
+  const [editingEntry, setEditingEntry] = useState(null);
+
+  function handleSave(entry) {
+    onSave(entry);
+    setEditingEntry(null);
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
-    setIsEditing(false);
+  function handleDelete(id) {
+    onDelete(id);
+    setEditingEntry(null);
   }
 
-  if (isEditing) {
-    return (
-      <section className="experience">
-        <h2>Experience</h2>
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="exp-company">Company name</label>
-          <input
-            id="exp-company"
-            name="company"
-            type="text"
-            value={experience.company}
-            onChange={handleChange}
-          />
-
-          <label htmlFor="exp-position">Position title</label>
-          <input
-            id="exp-position"
-            name="position"
-            type="text"
-            value={experience.position}
-            onChange={handleChange}
-          />
-
-          <label htmlFor="exp-responsibilities">Main responsibilities</label>
-          <textarea
-            id="exp-responsibilities"
-            name="responsibilities"
-            rows="4"
-            value={experience.responsibilities}
-            onChange={handleChange}
-          />
-
-          <label htmlFor="exp-dateFrom">From</label>
-          <input
-            id="exp-dateFrom"
-            name="dateFrom"
-            type="month"
-            value={experience.dateFrom}
-            onChange={handleChange}
-          />
-
-          <label htmlFor="exp-dateUntil">Until</label>
-          <input
-            id="exp-dateUntil"
-            name="dateUntil"
-            type="month"
-            value={experience.dateUntil}
-            onChange={handleChange}
-          />
-
-          <button type="submit">Submit</button>
-        </form>
-      </section>
-    );
-  }
-
-  const hasDates = experience.dateFrom || experience.dateUntil;
   return (
     <section className="experience">
       <h2>Experience</h2>
-      <p>
-        <strong>Company:</strong> {experience.company}
-      </p>
-      <p>
-        <strong>Position:</strong> {experience.position}
-      </p>
-      <p>
-        <strong>Responsibilities:</strong>
-      </p>
-      <p className="responsibilities">{experience.responsibilities}</p>
-      {hasDates && (
-        <p>
-          <strong>Dates:</strong> {experience.dateFrom || "?"} to{" "}
-          {experience.dateUntil || "Present"}
-        </p>
-      )}
 
-      <button type="button" onClick={() => setIsEditing(true)}>
-        Edit
-      </button>
+      {editingEntry ? (
+        <ExperienceForm
+          entry={editingEntry}
+          onSave={handleSave}
+          onCancel={() => setEditingEntry(null)}
+          onDelete={handleDelete}
+        />
+      ) : (
+        <>
+          <ul>
+            {entries.map((entry) => (
+              <li key={entry.id}>
+                <span>{entry.company}</span>
+                <button type="button" onClick={() => setEditingEntry(entry)}>
+                  Edit
+                </button>
+                <button type="button" onClick={() => onToggleHidden(entry.id)}>
+                  {entry.hidden ? "Show" : "Hide"}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            onClick={() => setEditingEntry(createEmptyExperience())}
+          >
+            + Experience
+          </button>
+        </>
+      )}
     </section>
   );
 }

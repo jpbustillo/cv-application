@@ -1,79 +1,64 @@
 import { useState } from "react";
+import EducationForm from "./EducationForm";
 import "../styles/Education.css";
 
-function Education() {
-  const [education, setEducation] = useState({
+function createEmptyEducation() {
+  return {
+    id: crypto.randomUUID(),
     school: "",
-    title: "",
-    date: "",
-  });
-  const [isEditing, setIsEditing] = useState(true);
+    degree: "",
+    startDate: "",
+    endDate: "",
+    location: "",
+    hidden: false,
+  };
+}
 
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setEducation({ ...education, [name]: value });
+function Education({ entries, onSave, onDelete, onToggleHidden }) {
+  const [editingEntry, setEditingEntry] = useState(null);
+
+  function handleSave(entry) {
+    onSave(entry);
+    setEditingEntry(null);
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
-    setIsEditing(false);
-  }
-
-  if (isEditing) {
-    return (
-      <section className="education">
-        <h2>Education</h2>
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="education-school">School name</label>
-          <input
-            id="education-school"
-            name="school"
-            type="text"
-            value={education.school}
-            onChange={handleChange}
-            required
-          />
-
-          <label htmlFor="title">Title of study</label>
-          <input
-            id="title"
-            name="title"
-            type="text"
-            value={education.title}
-            onChange={handleChange}
-            required
-          />
-
-          <label htmlFor="date">Date of study</label>
-          <input
-            id="date"
-            name="date"
-            type="text"
-            value={education.date}
-            onChange={handleChange}
-            placeholder="e.g 2019 - 2023"
-          />
-          <button type="submit">Submit</button>
-        </form>
-      </section>
-    );
+  function handleDelete(id) {
+    onDelete(id);
+    setEditingEntry(null);
   }
 
   return (
     <section className="education">
       <h2>Education</h2>
-      <p>
-        <strong>School:</strong> {education.school}
-      </p>
-      <p>
-        <strong>Title of study:</strong> {education.title}
-      </p>
-      <p>
-        <strong>Date:</strong> {education.date}
-      </p>
-      <button type="button" onClick={() => setIsEditing(true)}>
-        Edit
-      </button>
+
+      {editingEntry ? (
+        <EducationForm 
+          entry={editingEntry}
+          onSave={handleSave}
+          onCancel={() => setEditingEntry(null)}
+          onDelete={handleDelete}
+        />
+      ) : (
+        <>
+          <ul>
+            {entries.map((entry) => (
+              <li key={entry.id}>
+                <span>{entry.school}</span>
+                <button type="button" onClick={() => setEditingEntry(entry)}>
+                  Edit
+                </button>
+                <button type="button" onClick={() => onToggleHidden(entry.id)}>
+                  {entry.hidden ? "Show" : "Hide"}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <button type="button" onClick={() => setEditingEntry(createEmptyEducation())}>
+            + Education
+          </button>
+        </>
+      )}
     </section>
   );
 }
