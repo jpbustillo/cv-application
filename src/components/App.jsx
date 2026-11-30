@@ -3,6 +3,7 @@ import "../styles/App.css";
 import GeneralInfo from "./GeneralInfo";
 import Education from "./Education";
 import Experience from "./Experience";
+import { upsertEntry, removeEntry, toggleEntryHidden } from "../utils/entries";
 
 function App() {
   const [generalInfo, setGeneralInfo] = useState({
@@ -19,45 +20,27 @@ function App() {
   }
 
   function saveEducation(entry) {
-    setEducation((prev) => {
-      const exists = prev.some((item) => item.id === entry.id);
-      return exists
-        ? prev.map((item) => (item.id === entry.id ? entry : item))
-        : [...prev, entry];
-    });
+    setEducation((prev) => upsertEntry(prev, entry));
   }
 
   function deleteEducation(id) {
-    setEducation((prev) => prev.filter((item) => item.id !== id));
+    setEducation((prev) => removeEntry(prev, id));
   }
 
   function toggleEducationHidden(id) {
-    setEducation((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, hidden: !item.hidden } : item,
-      ),
-    );
+    setEducation((prev) => toggleEntryHidden(prev, id));
   }
 
   function saveExperience(entry) {
-    setExperience((prev) => {
-      const exists = prev.some((item) => item.id === entry.id);
-      return exists
-        ? prev.map((item) => (item.id === entry.id ? entry : item))
-        : [...prev, entry];
-    });
+    setExperience((prev) => upsertEntry(prev, entry));
   }
 
   function deleteExperience(id) {
-    setExperience((prev) => prev.filter((item) => item.id !== id));
+    setExperience((prev) => removeEntry(prev, id));
   }
 
   function toggleExperienceHidden(id) {
-    setExperience((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, hidden: !item.hidden } : item,
-      ),
-    );
+    setExperience((prev) => toggleEntryHidden(prev, id));
   }
 
   return (
