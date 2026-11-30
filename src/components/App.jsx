@@ -53,11 +53,11 @@ function App() {
   }
 
   function toggleExperienceHidden(id) {
-    setExperience((prev) => 
+    setExperience((prev) =>
       prev.map((item) =>
-        item.id === id ? { ...item, hidden: !item.hidden } : item
-      )
-    )
+        item.id === id ? { ...item, hidden: !item.hidden } : item,
+      ),
+    );
   }
 
   return (
@@ -70,9 +70,9 @@ function App() {
         onDelete={deleteEducation}
         onToggleHidden={toggleEducationHidden}
       />
-      <Experience 
-        entries={experience} 
-        onSave={saveExperience} 
+      <Experience
+        entries={experience}
+        onSave={saveExperience}
         onDelete={deleteExperience}
         onToggleHidden={toggleExperienceHidden}
       />

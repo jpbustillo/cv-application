@@ -17,10 +17,10 @@ function ExperienceForm({ entry, onSave, onCancel, onDelete }) {
   return (
     <form onSubmit={handleSubmit}>
       <label htmlFor="experience-company">Company Name</label>
-      <input 
+      <input
         id="experience-company"
         name="company"
-        type="text" 
+        type="text"
         placeholder="Enter company name"
         value={draft.company}
         onChange={handleChange}
@@ -28,7 +28,7 @@ function ExperienceForm({ entry, onSave, onCancel, onDelete }) {
       />
 
       <label htmlFor="experience-position">Position Title</label>
-      <input 
+      <input
         id="experience-position"
         name="position"
         type="text"
@@ -39,7 +39,7 @@ function ExperienceForm({ entry, onSave, onCancel, onDelete }) {
       />
 
       <label htmlFor="experience-startDate">Start Date</label>
-      <input 
+      <input
         id="experience-startDate"
         name="startDate"
         type="text"
@@ -49,17 +49,17 @@ function ExperienceForm({ entry, onSave, onCancel, onDelete }) {
       />
 
       <label htmlFor="experience-endDate">End Date</label>
-      <input 
+      <input
         id="experience-endDate"
         name="endDate"
-        type="text" 
+        type="text"
         placeholder="Enter end date"
         value={draft.endDate}
         onChange={handleChange}
       />
 
       <label htmlFor="experience-location">Location (optional)</label>
-      <input 
+      <input
         id="experience-location"
         name="location"
         type="text"

@@ -32,7 +32,7 @@ function Education({ entries, onSave, onDelete, onToggleHidden }) {
       <h2>Education</h2>
 
       {editingEntry ? (
-        <EducationForm 
+        <EducationForm
           entry={editingEntry}
           onSave={handleSave}
           onCancel={() => setEditingEntry(null)}
@@ -54,7 +54,10 @@ function Education({ entries, onSave, onDelete, onToggleHidden }) {
             ))}
           </ul>
 
-          <button type="button" onClick={() => setEditingEntry(createEmptyEducation())}>
+          <button
+            type="button"
+            onClick={() => setEditingEntry(createEmptyEducation())}
+          >
             + Education
           </button>
         </>
