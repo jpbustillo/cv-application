@@ -1,4 +1,6 @@
 import { useState } from "react";
+import AccordionSection from "./AccordionSection";
+import EntryList from "./EntryList";
 import EducationForm from "./EducationForm";
 import "../styles/Education.css";
 
@@ -35,49 +37,31 @@ function Education({
   }
 
   return (
-    <section className="education">
-      <h2>
-        <button type="button" onClick={onToggle} aria-expanded={isOpen}>
-          Education
-        </button>
-      </h2>
-
-      {isOpen &&
-        (editingEntry ? (
-          <EducationForm
-            entry={editingEntry}
-            onSave={handleSave}
-            onCancel={() => setEditingEntry(null)}
-            onDelete={handleDelete}
+    <AccordionSection title="Education" isOpen={isOpen} onToggle={onToggle}>
+      {editingEntry ? (
+        <EducationForm
+          entry={editingEntry}
+          onSave={handleSave}
+          onCancel={() => setEditingEntry(null)}
+          onDelete={handleDelete}
+        />
+      ) : (
+        <>
+          <EntryList
+            entries={entries}
+            getLabel={(entry) => entry.school}
+            onEdit={setEditingEntry}
+            onToggleHidden={onToggleHidden}
           />
-        ) : (
-          <>
-            <ul>
-              {entries.map((entry) => (
-                <li key={entry.id}>
-                  <span>{entry.school}</span>
-                  <button type="button" onClick={() => setEditingEntry(entry)}>
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onToggleHidden(entry.id)}
-                  >
-                    {entry.hidden ? "Show" : "Hide"}
-                  </button>
-                </li>
-              ))}
-            </ul>
-
-            <button
-              type="button"
-              onClick={() => setEditingEntry(createEmptyEducation())}
-            >
-              + Education
-            </button>
-          </>
-        ))}
-    </section>
+          <button
+            type="button"
+            onClick={() => setEditingEntry(createEmptyEducation)}
+          >
+            + Education
+          </button>
+        </>
+      )}
+    </AccordionSection>
   );
 }
 
