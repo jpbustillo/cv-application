@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../styles/App.css";
+import useEntries from "../hooks/useEntries";
 import GeneralInfo from "./GeneralInfo";
 import EntrySection from "./EntrySection";
 import EducationForm from "./EducationForm";
@@ -8,7 +9,6 @@ import {
   createEmptyEducation,
   createEmptyExperience,
 } from "../utils/emptyEntries";
-import { upsertEntry, removeEntry, toggleEntryHidden } from "../utils/entries";
 
 function App() {
   const [generalInfo, setGeneralInfo] = useState({
@@ -17,40 +17,16 @@ function App() {
     phone: "",
     address: "",
   });
-  const [education, setEducation] = useState([]);
-  const [experience, setExperience] = useState([]);
-  const [openSection, setOpenSection] = useState(null);
-
-  function toggleSection(name) {
-    setOpenSection((prev) => (prev === name ? null : name));
-  }
+  const education = useEntries();
+  const experience = useEntries();
+  const [openSection, setOpenSection] = useState("education");
 
   function updateGeneralInfo(field, value) {
     setGeneralInfo((prev) => ({ ...prev, [field]: value }));
   }
 
-  function saveEducation(entry) {
-    setEducation((prev) => upsertEntry(prev, entry));
-  }
-
-  function deleteEducation(id) {
-    setEducation((prev) => removeEntry(prev, id));
-  }
-
-  function toggleEducationHidden(id) {
-    setEducation((prev) => toggleEntryHidden(prev, id));
-  }
-
-  function saveExperience(entry) {
-    setExperience((prev) => upsertEntry(prev, entry));
-  }
-
-  function deleteExperience(id) {
-    setExperience((prev) => removeEntry(prev, id));
-  }
-
-  function toggleExperienceHidden(id) {
-    setExperience((prev) => toggleEntryHidden(prev, id));
+  function toggleSection(name) {
+    setOpenSection((prev) => (prev === name ? null : name));
   }
 
   return (
@@ -59,25 +35,25 @@ function App() {
       <GeneralInfo info={generalInfo} onChange={updateGeneralInfo} />
       <EntrySection
         title="Education"
-        entries={education}
+        entries={education.entries}
         getLabel={(entry) => entry.school}
         createEmptyEntry={createEmptyEducation}
         FormComponent={EducationForm}
-        onSave={saveEducation}
-        onDelete={deleteEducation}
-        onToggleHidden={toggleEducationHidden}
+        onSave={education.save}
+        onDelete={education.remove}
+        onToggleHidden={education.toggleHidden}
         isOpen={openSection === "education"}
         onToggle={() => toggleSection("education")}
       />
       <EntrySection
         title="Experience"
-        entries={experience}
+        entries={experience.entries}
         getLabel={(entry) => entry.company}
         createEmptyEntry={createEmptyExperience}
         FormComponent={ExperienceForm}
-        onSave={saveExperience}
-        onDelete={deleteExperience}
-        onToggleHidden={toggleExperienceHidden}
+        onSave={experience.save}
+        onDelete={experience.remove}
+        onToggleHidden={experience.toggleHidden}
         isOpen={openSection === "experience"}
         onToggle={() => toggleSection("experience")}
       />
