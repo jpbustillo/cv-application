@@ -1,13 +1,10 @@
-import { useState } from "react";
+import useDraft from "../hooks/useDraft";
+import FormField from "./FormField";
+import FormActions from "./FormActions";
 import "../styles/Experience.css";
 
-function ExperienceForm({ entry, onSave, onCancel, onDelete }) {
-  const [draft, setDraft] = useState(entry);
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setDraft((prev) => ({ ...prev, [name]: value }));
-  }
+function ExperienceForm({ entry, isNew, onSave, onCancel, onDelete }) {
+  const [draft, handleChange] = useDraft(entry);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -16,75 +13,57 @@ function ExperienceForm({ entry, onSave, onCancel, onDelete }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <label htmlFor="experience-company">Company Name</label>
-      <input
-        id="experience-company"
+      <FormField
+        label="Company name"
         name="company"
-        type="text"
-        placeholder="Enter company name"
         value={draft.company}
         onChange={handleChange}
+        placeholder="Enter company name"
         required
       />
-
-      <label htmlFor="experience-position">Position Title</label>
-      <input
-        id="experience-position"
+      <FormField
+        label="Position Title"
         name="position"
-        type="text"
-        placeholder="Enter position title"
         value={draft.position}
         onChange={handleChange}
+        placeholder="Enter position title"
         required
       />
-
-      <label htmlFor="experience-startDate">Start Date</label>
-      <input
-        id="experience-startDate"
+      <FormField
+        label="Start Date"
         name="startDate"
-        type="text"
-        placeholder="Enter start date"
         value={draft.startDate}
         onChange={handleChange}
+        placeholder="Enter start date"
       />
-
-      <label htmlFor="experience-endDate">End Date</label>
-      <input
-        id="experience-endDate"
+      <FormField
+        label="End Date"
         name="endDate"
-        type="text"
-        placeholder="Enter end date"
         value={draft.endDate}
         onChange={handleChange}
+        placeholder="Enter end date"
       />
-
-      <label htmlFor="experience-location">Location (optional)</label>
-      <input
-        id="experience-location"
+      <FormField
+        label="Location (optional)"
         name="location"
-        type="text"
-        placeholder="Enter location"
         value={draft.location}
         onChange={handleChange}
+        placeholder="Enter location"
       />
-
-      <label htmlFor="experience-description">Description (optional)</label>
-      <textarea
-        id="experience-description"
+      <FormField
+        label="Desription (optional)"
         name="description"
-        rows="4"
-        placeholder="Enter description"
         value={draft.description}
         onChange={handleChange}
+        placeholder="Enter description"
+        multiline
       />
 
-      <button type="button" onClick={() => onDelete(draft.id)}>
-        Delete
-      </button>
-      <button type="button" onClick={onCancel}>
-        Cancel
-      </button>
-      <button type="submit">Save</button>
+      <FormActions
+        isNew={isNew}
+        onDelete={() => onDelete(draft.id)}
+        onCancel={onCancel}
+      />
     </form>
   );
 }

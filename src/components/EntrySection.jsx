@@ -31,6 +31,7 @@ function EntrySection({
       {editingEntry ? (
         <FormComponent
           entry={editingEntry}
+          isNew={!entries.some((item) => item.id === editingEntry.id)}
           onSave={handleSave}
           onCancel={() => setEditingEntry(null)}
           onDelete={handleDelete}

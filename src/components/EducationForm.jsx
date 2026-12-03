@@ -1,13 +1,10 @@
-import { useState } from "react";
+import useDraft from "../hooks/useDraft";
+import FormField from "./FormField";
+import FormActions from "./FormActions";
 import "../styles/Education.css";
 
-function EducationForm({ entry, onSave, onCancel, onDelete }) {
-  const [draft, setDraft] = useState(entry);
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setDraft((prev) => ({ ...prev, [name]: value }));
-  }
+function EducationForm({ entry, isNew, onSave, onCancel, onDelete }) {
+  const [draft, handleChange] = useDraft(entry);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -16,65 +13,49 @@ function EducationForm({ entry, onSave, onCancel, onDelete }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <label htmlFor="education-school">School</label>
-      <input
-        id="education-school"
+      <FormField
+        label="School"
         name="school"
-        type="text"
-        placeholder="Enter school / university"
         value={draft.school}
         onChange={handleChange}
+        placeholder="Enter school / university"
         required
       />
-
-      <label htmlFor="education-degree">Degree</label>
-      <input
-        id="education-degree"
+      <FormField
+        label="Degree"
         name="degree"
-        type="text"
-        placeholder="Enter degree / field of study"
         value={draft.degree}
         onChange={handleChange}
+        placeholder="Enter degree / field of study"
         required
       />
-
-      <label htmlFor="education-startDate">Start Date</label>
-      <input
-        id="education-startDate"
+      <FormField
+        label="Start Date"
         name="startDate"
-        type="text"
-        placeholder="Enter start date"
         value={draft.startDate}
         onChange={handleChange}
+        placeholder="Enter start date"
       />
-
-      <label htmlFor="education-endDate">End Date</label>
-      <input
-        id="education-endDate"
+      <FormField
+        label="End Date"
         name="endDate"
-        type="text"
-        placeholder="Enter end date"
         value={draft.endDate}
         onChange={handleChange}
+        placeholder="Enter end date"
       />
-
-      <label htmlFor="education-location">Location (optional)</label>
-      <input
-        id="education-location"
+      <FormField
+        label="Location (optional)"
         name="location"
-        type="text"
-        placeholder="Enter location"
         value={draft.location}
         onChange={handleChange}
+        placeholder="Enter location"
       />
 
-      <button type="button" onClick={() => onDelete(draft.id)}>
-        Delete
-      </button>
-      <button type="button" onClick={onCancel}>
-        Cancel
-      </button>
-      <button type="submit">Save</button>
+      <FormActions
+        isNew={isNew}
+        onDelete={() => onDelete(draft.id)}
+        onCancel={onCancel}
+      />
     </form>
   );
 }
