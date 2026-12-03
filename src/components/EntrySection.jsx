@@ -1,23 +1,13 @@
 import { useState } from "react";
 import AccordionSection from "./AccordionSection";
 import EntryList from "./EntryList";
-import EducationForm from "./EducationForm";
-import "../styles/Education.css";
 
-function createEmptyEducation() {
-  return {
-    id: crypto.randomUUID(),
-    school: "",
-    degree: "",
-    startDate: "",
-    endDate: "",
-    location: "",
-    hidden: false,
-  };
-}
-
-function Education({
+function EntrySection({
+  title,
   entries,
+  getLabel,
+  createEmptyEntry,
+  FormComponent,
   onSave,
   onDelete,
   onToggleHidden,
@@ -37,9 +27,9 @@ function Education({
   }
 
   return (
-    <AccordionSection title="Education" isOpen={isOpen} onToggle={onToggle}>
+    <AccordionSection title={title} isOpen={isOpen} onToggle={onToggle}>
       {editingEntry ? (
-        <EducationForm
+        <FormComponent
           entry={editingEntry}
           onSave={handleSave}
           onCancel={() => setEditingEntry(null)}
@@ -49,15 +39,15 @@ function Education({
         <>
           <EntryList
             entries={entries}
-            getLabel={(entry) => entry.school}
+            getLabel={getLabel}
             onEdit={setEditingEntry}
             onToggleHidden={onToggleHidden}
           />
           <button
             type="button"
-            onClick={() => setEditingEntry(createEmptyEducation)}
+            onClick={() => setEditingEntry(createEmptyEntry())}
           >
-            + Education
+            + {title}
           </button>
         </>
       )}
@@ -65,4 +55,4 @@ function Education({
   );
 }
 
-export default Education;
+export default EntrySection;

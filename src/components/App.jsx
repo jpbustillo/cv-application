@@ -1,8 +1,13 @@
 import { useState } from "react";
 import "../styles/App.css";
 import GeneralInfo from "./GeneralInfo";
-import Education from "./Education";
-import Experience from "./Experience";
+import EntrySection from "./EntrySection";
+import EducationForm from "./EducationForm";
+import ExperienceForm from "./ExperienceForm";
+import {
+  createEmptyEducation,
+  createEmptyExperience,
+} from "../utils/emptyEntries";
 import { upsertEntry, removeEntry, toggleEntryHidden } from "../utils/entries";
 
 function App() {
@@ -52,16 +57,24 @@ function App() {
     <main>
       <h1>CV Builder</h1>
       <GeneralInfo info={generalInfo} onChange={updateGeneralInfo} />
-      <Education
+      <EntrySection
+        title="Education"
         entries={education}
+        getLabel={(entry) => entry.school}
+        createEmptyEntry={createEmptyEducation}
+        FormComponent={EducationForm}
         onSave={saveEducation}
         onDelete={deleteEducation}
         onToggleHidden={toggleEducationHidden}
         isOpen={openSection === "education"}
         onToggle={() => toggleSection("education")}
       />
-      <Experience
+      <EntrySection
+        title="Experience"
         entries={experience}
+        getLabel={(entry) => entry.company}
+        createEmptyEntry={createEmptyExperience}
+        FormComponent={ExperienceForm}
         onSave={saveExperience}
         onDelete={deleteExperience}
         onToggleHidden={toggleExperienceHidden}
