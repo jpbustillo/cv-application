@@ -1,8 +1,14 @@
 import { useState } from "react";
 import "../styles/App.css";
+import useEntries from "../hooks/useEntries";
 import GeneralInfo from "./GeneralInfo";
-import Education from "./Education";
-import Experience from "./Experience";
+import EntrySection from "./EntrySection";
+import EducationForm from "./EducationForm";
+import ExperienceForm from "./ExperienceForm";
+import {
+  createEmptyEducation,
+  createEmptyExperience,
+} from "../utils/emptyEntries";
 
 function App() {
   const [generalInfo, setGeneralInfo] = useState({
@@ -11,70 +17,45 @@ function App() {
     phone: "",
     address: "",
   });
-  const [education, setEducation] = useState([]);
-  const [experience, setExperience] = useState([]);
+  const education = useEntries();
+  const experience = useEntries();
+  const [openSection, setOpenSection] = useState("education");
 
   function updateGeneralInfo(field, value) {
     setGeneralInfo((prev) => ({ ...prev, [field]: value }));
   }
 
-  function saveEducation(entry) {
-    setEducation((prev) => {
-      const exists = prev.some((item) => item.id === entry.id);
-      return exists
-        ? prev.map((item) => (item.id === entry.id ? entry : item))
-        : [...prev, entry];
-    });
-  }
-
-  function deleteEducation(id) {
-    setEducation((prev) => prev.filter((item) => item.id !== id));
-  }
-
-  function toggleEducationHidden(id) {
-    setEducation((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, hidden: !item.hidden } : item,
-      ),
-    );
-  }
-
-  function saveExperience(entry) {
-    setExperience((prev) => {
-      const exists = prev.some((item) => item.id === entry.id);
-      return exists
-        ? prev.map((item) => (item.id === entry.id ? entry : item))
-        : [...prev, entry];
-    });
-  }
-
-  function deleteExperience(id) {
-    setExperience((prev) => prev.filter((item) => item.id !== id));
-  }
-
-  function toggleExperienceHidden(id) {
-    setExperience((prev) => 
-      prev.map((item) =>
-        item.id === id ? { ...item, hidden: !item.hidden } : item
-      )
-    )
+  function toggleSection(name) {
+    setOpenSection((prev) => (prev === name ? null : name));
   }
 
   return (
     <main>
       <h1>CV Builder</h1>
       <GeneralInfo info={generalInfo} onChange={updateGeneralInfo} />
-      <Education
-        entries={education}
-        onSave={saveEducation}
-        onDelete={deleteEducation}
-        onToggleHidden={toggleEducationHidden}
+      <EntrySection
+        title="Education"
+        entries={education.entries}
+        getLabel={(entry) => entry.school}
+        createEmptyEntry={createEmptyEducation}
+        FormComponent={EducationForm}
+        onSave={education.save}
+        onDelete={education.remove}
+        onToggleHidden={education.toggleHidden}
+        isOpen={openSection === "education"}
+        onToggle={() => toggleSection("education")}
       />
-      <Experience 
-        entries={experience} 
-        onSave={saveExperience} 
-        onDelete={deleteExperience}
-        onToggleHidden={toggleExperienceHidden}
+      <EntrySection
+        title="Experience"
+        entries={experience.entries}
+        getLabel={(entry) => entry.company}
+        createEmptyEntry={createEmptyExperience}
+        FormComponent={ExperienceForm}
+        onSave={experience.save}
+        onDelete={experience.remove}
+        onToggleHidden={experience.toggleHidden}
+        isOpen={openSection === "experience"}
+        onToggle={() => toggleSection("experience")}
       />
     </main>
   );

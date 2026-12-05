@@ -1,0 +1,16 @@
+export function upsertEntry(list, entry) {
+  const exists = list.some((item) => item.id === entry.id);
+  return exists
+    ? list.map((item) => (item.id === entry.id ? entry : item))
+    : [...list, entry];
+}
+
+export function removeEntry(list, id) {
+  return list.filter((item) => item.id !== id);
+}
+
+export function toggleEntryHidden(list, id) {
+  return list.map((item) =>
+    item.id === id ? { ...item, hidden: !item.hidden } : item,
+  );
+}
