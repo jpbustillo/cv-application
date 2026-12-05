@@ -6,6 +6,7 @@ function FormField({
   value,
   onChange,
   placeholder,
+  type = "text",
   required = false,
   multiline = false,
 }) {
@@ -28,7 +29,7 @@ function FormField({
         <input
           id={id}
           name={name}
-          type="text"
+          type={type}
           placeholder={placeholder}
           value={value}
           onChange={onChange}
