@@ -1,0 +1,44 @@
+.entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    list-style: none;
+}
+
+.entry {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: calc(var(--radius) / 2);
+}
+
+.entry-name {
+    flex: 1;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.entry-eye {
+    display: flex;
+    padding: 0.5rem;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.entry-eye svg {
+    width: 20px;
+    height: 20px;
+}
+
+.entry-hidden, .entry-name {
+    opacity: 0.5;
+}
