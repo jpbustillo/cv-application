@@ -1,4 +1,5 @@
 import "../styles/card.css";
+import "../styles/accordion.css";
 
 function AccordionSection({ title, isOpen, onToggle, children }) {
   return (

@@ -1,15 +1,17 @@
+import "../styles/buttons.css";
+
 function FormActions({ isNew, onDelete, onCancel }) {
   return (
     <div className="form-actions">
       {!isNew && (
-        <button type="button" onClick={onDelete}>
+        <button type="button" className="btn btn-danger" onClick={onDelete}>
           Delete
         </button>
       )}
-      <button type="button" onClick={onCancel}>
+      <button type="button" className="btn btn-secondary" onClick={onCancel}>
         Cancel
       </button>
-      <button type="submit">Save</button>
+      <button type="submit" className="btn btn-primary">Save</button>
     </div>
   );
 }

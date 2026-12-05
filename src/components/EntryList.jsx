@@ -1,4 +1,5 @@
 import EyeIcon from "./EyeIcon";
+import "../styles/entry-list.css";
 
 function EntryList({ entries, getLabel, onEdit, onToggleHidden }) {
   return (

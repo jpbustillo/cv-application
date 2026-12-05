@@ -43,14 +43,16 @@ function ExperienceForm({ entry, isNew, onSave, onCancel, onDelete }) {
         placeholder="Enter end date"
       />
       <FormField
-        label="Location (optional)"
+        label="Location"
+        tag="optional"
         name="location"
         value={draft.location}
         onChange={handleChange}
         placeholder="Enter location"
       />
       <FormField
-        label="Desription (optional)"
+        label="Desription"
+        tag="optional"
         name="description"
         value={draft.description}
         onChange={handleChange}

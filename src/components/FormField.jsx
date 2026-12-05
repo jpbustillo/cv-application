@@ -1,4 +1,5 @@
 import { useId } from "react";
+import "../styles/forms.css";
 
 function FormField({
   label,
@@ -9,12 +10,16 @@ function FormField({
   type = "text",
   required = false,
   multiline = false,
+  tag,
 }) {
   const id = useId();
 
   return (
-    <>
-      <label htmlFor={id}>{label}</label>
+    <div className="form-field">
+      <label htmlFor={id}>
+        {label}
+        {tag && <span className="field-tag">{tag}</span>}
+      </label>
       {multiline ? (
         <textarea
           id={id}
@@ -36,7 +41,7 @@ function FormField({
           required={required}
         />
       )}
-    </>
+    </div>
   );
 }
 

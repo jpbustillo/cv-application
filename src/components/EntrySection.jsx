@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AccordionSection from "./AccordionSection";
 import EntryList from "./EntryList";
+import "../styles/buttons.css";
 
 function EntrySection({
   title,
@@ -45,7 +46,7 @@ function EntrySection({
             onToggleHidden={onToggleHidden}
           />
           <button
-            className="add-entry"
+            className="btn btn-secondary btn-block"
             type="button"
             onClick={() => setEditingEntry(createEmptyEntry())}
           >

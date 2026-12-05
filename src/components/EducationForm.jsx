@@ -11,7 +11,7 @@ function EducationForm({ entry, isNew, onSave, onCancel, onDelete }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="form-stack" onSubmit={handleSubmit}>
       <FormField
         label="School"
         name="school"
@@ -43,7 +43,8 @@ function EducationForm({ entry, isNew, onSave, onCancel, onDelete }) {
         placeholder="Enter end date"
       />
       <FormField
-        label="Location (optional)"
+        label="Location"
+        tag="optional"
         name="location"
         value={draft.location}
         onChange={handleChange}
