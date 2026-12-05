@@ -1,5 +1,5 @@
 import FormField from "./FormField";
-import "../styles/GeneralInfo.css";
+import "../styles/card.css";
 
 function GeneralInfo({ info, onChange }) {
   function handleChange(e) {
@@ -8,7 +8,7 @@ function GeneralInfo({ info, onChange }) {
   }
 
   return (
-    <section className="general-info">
+    <section className="card general-info">
       <h2>Personal Details</h2>
       <FormField
         label="Full name"

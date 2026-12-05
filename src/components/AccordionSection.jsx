@@ -1,8 +1,10 @@
+import "../styles/card.css";
+
 function AccordionSection({ title, isOpen, onToggle, children }) {
   return (
-    <section className="accordion">
+    <section className="card accordion">
       <h2>
-        <button type="button" onClick={onToggle} aria-expanded={isOpen}>
+        <button className="accordion-toggle" type="button" onClick={onToggle} aria-expanded={isOpen}>
           {title}
         </button>
       </h2>

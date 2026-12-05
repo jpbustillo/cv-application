@@ -1,7 +1,6 @@
 import useDraft from "../hooks/useDraft";
 import FormField from "./FormField";
 import FormActions from "./FormActions";
-import "../styles/Experience.css";
 
 function ExperienceForm({ entry, isNew, onSave, onCancel, onDelete }) {
   const [draft, handleChange] = useDraft(entry);
