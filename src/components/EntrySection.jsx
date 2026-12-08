@@ -46,7 +46,7 @@ function EntrySection({
             onToggleHidden={onToggleHidden}
           />
           <button
-            className="btn btn-secondary btn-block"
+            className="btn btn-pill"
             type="button"
             onClick={() => setEditingEntry(createEmptyEntry())}
           >
