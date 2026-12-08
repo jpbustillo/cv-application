@@ -6,6 +6,8 @@
   --color-border: #d9dde3;
   --color-accent: #2f6fed;
   --color-danger: #c0392b;
+  --color-field: #f1f3f5;
+  --radius-field: 12px;
 
   --radius: 8px;
   --space-1: 0.5rem;

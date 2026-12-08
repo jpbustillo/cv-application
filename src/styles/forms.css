@@ -21,27 +21,32 @@
 }
 
 .form-field label {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .field-tag {
   margin-left: 0.4rem;
   font-size: 0.75rem;
-  font-weight: 400;
+  font-weight: 600;
   color: var(--color-muted);
 }
 
 .form-field input,
 .form-field textarea {
-  padding: 0.5rem 0.75rem;
+  padding: 0.75rem 1rem;
   font: inherit;
   color: inherit;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius) / 2);
+  background: var(--color-field);
+  border: none;
+  border-radius: var(--radius-field);
 }
 
 .form-field textarea {
+  min-height: 6rem;
   resize: vertical;
+}
+
+.form-field ::placeholder {
+  color: var(--color-muted);
 }
