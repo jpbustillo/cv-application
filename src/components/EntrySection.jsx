@@ -5,6 +5,7 @@ import "../styles/buttons.css";
 
 function EntrySection({
   title,
+  icon,
   entries,
   getLabel,
   createEmptyEntry,
@@ -28,7 +29,7 @@ function EntrySection({
   }
 
   return (
-    <AccordionSection title={title} isOpen={isOpen} onToggle={onToggle}>
+    <AccordionSection title={title} icon={icon} isOpen={isOpen} onToggle={onToggle}>
       {editingEntry ? (
         <FormComponent
           entry={editingEntry}

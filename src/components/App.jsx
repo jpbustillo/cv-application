@@ -5,6 +5,8 @@ import GeneralInfo from "./GeneralInfo";
 import EntrySection from "./EntrySection";
 import EducationForm from "./EducationForm";
 import ExperienceForm from "./ExperienceForm";
+import GraduationCapIcon from "./GraduationCapIcon";
+import BriefcaseIcon from "./BriefcaseIcon";
 import {
   createEmptyEducation,
   createEmptyExperience,
@@ -37,6 +39,7 @@ function App() {
         <GeneralInfo info={generalInfo} onChange={updateGeneralInfo} />
         <EntrySection
           title="Education"
+          icon={<GraduationCapIcon />}
           entries={education.entries}
           getLabel={(entry) => entry.school}
           createEmptyEntry={createEmptyEducation}
@@ -49,6 +52,7 @@ function App() {
         />
         <EntrySection
           title="Experience"
+          icon={<BriefcaseIcon />}
           entries={experience.entries}
           getLabel={(entry) => entry.company}
           createEmptyEntry={createEmptyExperience}
