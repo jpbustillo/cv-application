@@ -1,9 +1,11 @@
 import { useState } from "react";
 import AccordionSection from "./AccordionSection";
 import EntryList from "./EntryList";
+import "../styles/buttons.css";
 
 function EntrySection({
   title,
+  icon,
   entries,
   getLabel,
   createEmptyEntry,
@@ -27,7 +29,7 @@ function EntrySection({
   }
 
   return (
-    <AccordionSection title={title} isOpen={isOpen} onToggle={onToggle}>
+    <AccordionSection title={title} icon={icon} isOpen={isOpen} onToggle={onToggle}>
       {editingEntry ? (
         <FormComponent
           entry={editingEntry}
@@ -45,6 +47,7 @@ function EntrySection({
             onToggleHidden={onToggleHidden}
           />
           <button
+            className="btn btn-pill"
             type="button"
             onClick={() => setEditingEntry(createEmptyEntry())}
           >

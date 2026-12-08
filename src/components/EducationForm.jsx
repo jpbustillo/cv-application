@@ -1,7 +1,6 @@
 import useDraft from "../hooks/useDraft";
 import FormField from "./FormField";
 import FormActions from "./FormActions";
-import "../styles/Education.css";
 
 function EducationForm({ entry, isNew, onSave, onCancel, onDelete }) {
   const [draft, handleChange] = useDraft(entry);
@@ -12,7 +11,7 @@ function EducationForm({ entry, isNew, onSave, onCancel, onDelete }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="form-stack" onSubmit={handleSubmit}>
       <FormField
         label="School"
         name="school"
@@ -29,22 +28,25 @@ function EducationForm({ entry, isNew, onSave, onCancel, onDelete }) {
         placeholder="Enter degree / field of study"
         required
       />
+      <div className="form-row">
+        <FormField
+          label="Start Date"
+          name="startDate"
+          value={draft.startDate}
+          onChange={handleChange}
+          placeholder="Enter start date"
+        />
+        <FormField
+          label="End Date"
+          name="endDate"
+          value={draft.endDate}
+          onChange={handleChange}
+          placeholder="Enter end date"
+        />
+      </div>
       <FormField
-        label="Start Date"
-        name="startDate"
-        value={draft.startDate}
-        onChange={handleChange}
-        placeholder="Enter start date"
-      />
-      <FormField
-        label="End Date"
-        name="endDate"
-        value={draft.endDate}
-        onChange={handleChange}
-        placeholder="Enter end date"
-      />
-      <FormField
-        label="Location (optional)"
+        label="Location"
+        tag="optional"
         name="location"
         value={draft.location}
         onChange={handleChange}

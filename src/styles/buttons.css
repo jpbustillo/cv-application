@@ -1,0 +1,63 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) / 2);
+    cursor: pointer;
+}
+
+.btn svg {
+    width: 1em;
+    height: 1em;
+}
+
+.btn-pill {
+    display: block;
+    margin: 0 auto;
+    padding: 0.4rem 1.25rem;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    box-shadow: 0 0 0 4px var(--color-bg);
+}
+
+.btn:hover {
+    filter: brightness(0.95);
+}
+
+.btn-primary {
+    color: #fff;
+    background: var(--color-accent);
+}
+
+.btn-secondary {
+    color: var(--color-muted);
+    background: var(--color-surface);
+    border-color: var(--color-muted);
+}
+
+.btn-danger {
+    color: var(--color-danger);
+    background: var(--color-surface);
+    border-color: var(--color-danger);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.form-actions {
+    display: flex;
+    gap: var(--space-1);
+    justify-content: flex-end;
+    margin-top: var(--space-1);
+}
+
+.form-actions .btn-danger {
+    margin-right: auto; /* pushes Delete to the far left */
+}

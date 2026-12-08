@@ -1,7 +1,6 @@
 import useDraft from "../hooks/useDraft";
 import FormField from "./FormField";
 import FormActions from "./FormActions";
-import "../styles/Experience.css";
 
 function ExperienceForm({ entry, isNew, onSave, onCancel, onDelete }) {
   const [draft, handleChange] = useDraft(entry);
@@ -12,7 +11,7 @@ function ExperienceForm({ entry, isNew, onSave, onCancel, onDelete }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="form-stack" onSubmit={handleSubmit}>
       <FormField
         label="Company name"
         name="company"
@@ -29,29 +28,33 @@ function ExperienceForm({ entry, isNew, onSave, onCancel, onDelete }) {
         placeholder="Enter position title"
         required
       />
+      <div className="form-row">
+        <FormField
+          label="Start Date"
+          name="startDate"
+          value={draft.startDate}
+          onChange={handleChange}
+          placeholder="Enter start date"
+        />
+        <FormField
+          label="End Date"
+          name="endDate"
+          value={draft.endDate}
+          onChange={handleChange}
+          placeholder="Enter end date"
+        />
+      </div>
       <FormField
-        label="Start Date"
-        name="startDate"
-        value={draft.startDate}
-        onChange={handleChange}
-        placeholder="Enter start date"
-      />
-      <FormField
-        label="End Date"
-        name="endDate"
-        value={draft.endDate}
-        onChange={handleChange}
-        placeholder="Enter end date"
-      />
-      <FormField
-        label="Location (optional)"
+        label="Location"
+        tag="optional"
         name="location"
         value={draft.location}
         onChange={handleChange}
         placeholder="Enter location"
       />
       <FormField
-        label="Desription (optional)"
+        label="Description"
+        tag="optional"
         name="description"
         value={draft.description}
         onChange={handleChange}
