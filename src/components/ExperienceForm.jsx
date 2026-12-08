@@ -11,7 +11,7 @@ function ExperienceForm({ entry, isNew, onSave, onCancel, onDelete }) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="form-stack" onSubmit={handleSubmit}>
       <FormField
         label="Company name"
         name="company"
@@ -51,7 +51,7 @@ function ExperienceForm({ entry, isNew, onSave, onCancel, onDelete }) {
         placeholder="Enter location"
       />
       <FormField
-        label="Desription"
+        label="Description"
         tag="optional"
         name="description"
         value={draft.description}
