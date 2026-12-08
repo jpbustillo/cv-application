@@ -28,20 +28,22 @@ function ExperienceForm({ entry, isNew, onSave, onCancel, onDelete }) {
         placeholder="Enter position title"
         required
       />
-      <FormField
-        label="Start Date"
-        name="startDate"
-        value={draft.startDate}
-        onChange={handleChange}
-        placeholder="Enter start date"
-      />
-      <FormField
-        label="End Date"
-        name="endDate"
-        value={draft.endDate}
-        onChange={handleChange}
-        placeholder="Enter end date"
-      />
+      <div className="form-row">
+        <FormField
+          label="Start Date"
+          name="startDate"
+          value={draft.startDate}
+          onChange={handleChange}
+          placeholder="Enter start date"
+        />
+        <FormField
+          label="End Date"
+          name="endDate"
+          value={draft.endDate}
+          onChange={handleChange}
+          placeholder="Enter end date"
+        />
+      </div>
       <FormField
         label="Location"
         tag="optional"
