@@ -1,3 +1,5 @@
+import CVEntry from "./CVEntry";
+import { formatDateRange, splitLines } from "../utils/formatters";
 import "../styles/preview.css";
 
 function CVPreview({ generalInfo, education, experience }) {
@@ -24,39 +26,31 @@ function CVPreview({ generalInfo, education, experience }) {
       {visibleEducation.length > 0 && (
         <section className="cv-section">
           <h2>Education</h2>
-          <ul>
-            {visibleEducation.map((entry) => (
-              <li key={entry.id}>
-                <h3>{entry.school}</h3>
-                <p>{entry.degree}</p>
-                <p>
-                  {[entry.startDate, entry.endDate].filter(Boolean).join(" - ")}
-                  {entry.location && ` | ${entry.location}`}
-                </p>
-              </li>
-            ))}
-          </ul>
+          {visibleEducation.map((entry) => (
+            <CVEntry
+              key={entry.id}
+              title={entry.school}
+              location={entry.location}
+              subtitle={entry.degree}
+              dates={formatDateRange(entry.startDate, entry.endDate)}
+            />
+          ))}
         </section>
       )}
 
       {visibleExperience.length > 0 && (
         <section className="cv-section">
           <h2>Experience</h2>
-          <ul>
-            {visibleExperience.map((entry) => (
-              <li key={entry.id}>
-                <h3>{entry.position}</h3>
-                <p>{entry.company}</p>
-                <p>
-                  {[entry.startDate, entry.endDate].filter(Boolean).join(" - ")}
-                  {entry.location && ` | ${entry.location}`}
-                </p>
-                {entry.description && (
-                  <p className="cv-description">{entry.description}</p>
-                )}
-              </li>
-            ))}
-          </ul>
+          {visibleExperience.map((entry) => (
+            <CVEntry
+              key={entry.id}
+              title={entry.company}
+              location={entry.location}
+              subtitle={<strong>{entry.position}</strong>}
+              dates={formatDateRange(entry.startDate, entry.endDate)}
+              bullets={splitLines(entry.description)}
+            />
+          ))}
         </section>
       )}
     </article>

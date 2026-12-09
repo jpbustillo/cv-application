@@ -1,70 +1,83 @@
 .cv {
-  /* Paper settings: Letter is 612pt wide, 8.5 / 11. A4 would be 595 and 210 / 297 */
   --paper-width: 595;
   --pt: calc(100cqw / var(--paper-width));
+  --cv-font: Arial, Helvetica, sans-serif;
 
   width: 100%;
   aspect-ratio: 210 / 297;
   box-sizing: border-box;
-  padding: calc(54 * var(--pt)); /* 0.75in margins */
+  padding: calc(54 * var(--pt));
 
   background: #fff;
   border-radius: 4px;
   box-shadow: 0 2px 12px rgb(0 0 0 / 0.12);
 
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: calc(11 * var(--pt));
-  line-height: 1.35;
-  color: #111;
+  font-family: var(--cv-font);
+  font-size: calc(10.5 * var(--pt));
+  line-height: 1.25;
+  color: #000;
 }
 
 .cv-header {
   text-align: center;
-  margin-bottom: calc(14 * var(--pt));
+  margin-bottom: calc(12 * var(--pt));
 }
 
 .cv-header h1 {
-  font-size: calc(22 * var(--pt));
+  font-size: calc(30 * var(--pt));
+  font-weight: 700;
+  line-height: 1.1;
   margin: 0 0 calc(3 * var(--pt));
 }
 
 .cv-contact {
   margin: 0;
-  font-size: calc(10 * var(--pt));
+  font-size: calc(9.5 * var(--pt));
 }
 
 .cv-section {
-  margin-bottom: calc(14 * var(--pt));
+  margin-bottom: calc(12 * var(--pt));
 }
 
 .cv-section h2 {
-  font-size: calc(12 * var(--pt));
+  font-size: calc(16 * var(--pt));
+  font-weight: 700;
   text-transform: uppercase;
-  border-bottom: 1px solid #111;
-  padding-bottom: calc(2 * var(--pt));
-  margin: 0 0 calc(8 * var(--pt));
+  border-bottom: calc(2 * var(--pt)) solid #000;
+  margin: 0 0 calc(4 * var(--pt));
+  padding-bottom: calc(1 * var(--pt));
 }
 
-.cv-section ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.cv-entry {
+  margin-bottom: calc(7 * var(--pt));
 }
 
-.cv-section li {
-  margin-bottom: calc(8 * var(--pt));
+.cv-entry-row {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(12 * var(--pt));
 }
 
-.cv-section h3 {
-  font-size: calc(11 * var(--pt));
-  margin: 0;
-}
-
-.cv-section p {
+.cv-entry-title {
+  font-size: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
   margin: 0;
 }
 
-.cv-description {
-  margin-top: calc(3 * var(--pt));
-  white-space: pre-line;
+.cv-entry-side {
+  margin-left: auto;
+  text-align: right;
+}
+
+.cv-entry-dates {
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.cv-bullets {
+  margin: calc(2 * var(--pt)) 0 0;
+  padding-left: calc(30 * var(--pt));
+  list-style: disc;
+  text-align: justify;
 }
