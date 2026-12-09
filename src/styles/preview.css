@@ -2,6 +2,8 @@
   --paper-width: 595;
   --pt: calc(100cqw / var(--paper-width));
   --cv-font: Arial, Helvetica, sans-serif;
+  --entry-gap: calc(12 * var(--pt));
+  --row-gap: calc(2.5 * var(--pt));
 
   width: 100%;
   aspect-ratio: 210 / 297;
@@ -14,7 +16,7 @@
 
   font-family: var(--cv-font);
   font-size: calc(10.5 * var(--pt));
-  line-height: 1.25;
+  line-height: 1.35;
   color: #000;
 }
 
@@ -49,13 +51,17 @@
 }
 
 .cv-entry {
-  margin-bottom: calc(7 * var(--pt));
+  margin-bottom: var(--entry-gap);
 }
 
 .cv-entry-row {
   display: flex;
   justify-content: space-between;
   gap: calc(12 * var(--pt));
+}
+
+.cv-entry-row + .cv-entry-row {
+  margin-top: var(--row-gap);
 }
 
 .cv-entry-title {
@@ -76,8 +82,16 @@
 }
 
 .cv-bullets {
-  margin: calc(2 * var(--pt)) 0 0;
+  margin: calc(4 * var(--pt)) 0 0;
   padding-left: calc(30 * var(--pt));
   list-style: disc;
   text-align: justify;
+}
+
+.cv-bullets li + li {
+  margin-top: calc(1.5 * var(--pt));
+}
+
+.cv-skill {
+  margin: 0 0 var(--row-gap);
 }
