@@ -1,0 +1,70 @@
+.cv {
+  /* Paper settings: Letter is 612pt wide, 8.5 / 11. A4 would be 595 and 210 / 297 */
+  --paper-width: 595;
+  --pt: calc(100cqw / var(--paper-width));
+
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  box-sizing: border-box;
+  padding: calc(54 * var(--pt)); /* 0.75in margins */
+
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.12);
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: calc(11 * var(--pt));
+  line-height: 1.35;
+  color: #111;
+}
+
+.cv-header {
+  text-align: center;
+  margin-bottom: calc(14 * var(--pt));
+}
+
+.cv-header h1 {
+  font-size: calc(22 * var(--pt));
+  margin: 0 0 calc(3 * var(--pt));
+}
+
+.cv-contact {
+  margin: 0;
+  font-size: calc(10 * var(--pt));
+}
+
+.cv-section {
+  margin-bottom: calc(14 * var(--pt));
+}
+
+.cv-section h2 {
+  font-size: calc(12 * var(--pt));
+  text-transform: uppercase;
+  border-bottom: 1px solid #111;
+  padding-bottom: calc(2 * var(--pt));
+  margin: 0 0 calc(8 * var(--pt));
+}
+
+.cv-section ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cv-section li {
+  margin-bottom: calc(8 * var(--pt));
+}
+
+.cv-section h3 {
+  font-size: calc(11 * var(--pt));
+  margin: 0;
+}
+
+.cv-section p {
+  margin: 0;
+}
+
+.cv-description {
+  margin-top: calc(3 * var(--pt));
+  white-space: pre-line;
+}

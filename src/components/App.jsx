@@ -5,6 +5,7 @@ import GeneralInfo from "./GeneralInfo";
 import EntrySection from "./EntrySection";
 import EducationForm from "./EducationForm";
 import ExperienceForm from "./ExperienceForm";
+import CVPreview from "./CVPreview";
 import GraduationCapIcon from "./GraduationCapIcon";
 import BriefcaseIcon from "./BriefcaseIcon";
 import {
@@ -65,7 +66,11 @@ function App() {
         />
       </div>
       <section className="preview-panel" aria-label="CV preview">
-        <p>Preview coming in Task 4</p>
+        <CVPreview
+          generalInfo={generalInfo}
+          education={education.entries}
+          experience={experience.entries}
+        />
       </section>
     </main>
   );
