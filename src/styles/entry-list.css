@@ -1,42 +1,42 @@
 .entry-list {
-    margin: 0 calc(var(--space-3) * -1) var(--space-2);
-    padding: 0;
-    list-style: none;
-    border-top: 6px solid var(--color-bg);
+  margin: 0 calc(var(--space-3) * -1) var(--space-2);
+  padding: 0;
+  list-style: none;
+  border-top: 6px solid var(--color-bg);
 }
 
 .entry {
-    display: flex;
-    align-items: center;
-    border-bottom: 6px solid var(--color-bg);
+  display: flex;
+  align-items: center;
+  border-bottom: 6px solid var(--color-bg);
 }
 
 .entry-name {
-    flex: 1;
-    padding: 0.9rem var(--space-3);
-    font: inherit;
-    font-weight: 600;
-    color: var(--color-text);
-    text-align: left;
-    background: none;
-    border: none;
-    cursor: pointer;
+  flex: 1;
+  padding: 0.9rem var(--space-3);
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .entry-eye {
-    display: flex;
-    padding: 0.5rem var(--space-3) 0.5rem 0.5rem;
-    color: var(--color-muted);
-    background: none;
-    border: none;
-    cursor: pointer;
+  display: flex;
+  padding: 0.5rem var(--space-3) 0.5rem 0.5rem;
+  color: var(--color-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .entry-eye:hover {
-    color: var(--color-text);
+  color: var(--color-text);
 }
 
 .entry-eye svg {
-    width: 20px;
-    height: 20px;
+  width: 20px;
+  height: 20px;
 }

@@ -5,6 +5,8 @@ import "../styles/buttons.css";
 
 function EntrySection({
   title,
+  tag,
+  addLabel = title,
   icon,
   entries,
   getLabel,
@@ -29,7 +31,13 @@ function EntrySection({
   }
 
   return (
-    <AccordionSection title={title} icon={icon} isOpen={isOpen} onToggle={onToggle}>
+    <AccordionSection
+      title={title}
+      tag={tag}
+      icon={icon}
+      isOpen={isOpen}
+      onToggle={onToggle}
+    >
       {editingEntry ? (
         <FormComponent
           entry={editingEntry}
@@ -51,7 +59,7 @@ function EntrySection({
             type="button"
             onClick={() => setEditingEntry(createEmptyEntry())}
           >
-            + {title}
+            + {addLabel}
           </button>
         </>
       )}

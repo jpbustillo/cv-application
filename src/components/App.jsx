@@ -5,11 +5,17 @@ import GeneralInfo from "./GeneralInfo";
 import EntrySection from "./EntrySection";
 import EducationForm from "./EducationForm";
 import ExperienceForm from "./ExperienceForm";
+import LeadershipForm from "./LeadershipForm";
+import SkillForm from "./SkillForm";
+import CVPreview from "./CVPreview";
 import GraduationCapIcon from "./GraduationCapIcon";
 import BriefcaseIcon from "./BriefcaseIcon";
+import UsersIcon from "./UsersIcon";
+import StarsIcon from "./StarsIcon";
 import {
   createEmptyEducation,
   createEmptyExperience,
+  createEmptySkill,
 } from "../utils/emptyEntries";
 
 function App() {
@@ -21,6 +27,8 @@ function App() {
   });
   const education = useEntries();
   const experience = useEntries();
+  const leadership = useEntries();
+  const skills = useEntries();
   const [openSection, setOpenSection] = useState("education");
 
   function updateGeneralInfo(field, value) {
@@ -63,9 +71,45 @@ function App() {
           isOpen={openSection === "experience"}
           onToggle={() => toggleSection("experience")}
         />
+        <EntrySection
+          title="Leadership & Activities"
+          tag="optional"
+          addLabel="Activity"
+          icon={<UsersIcon />}
+          entries={leadership.entries}
+          getLabel={(entry) => entry.company}
+          createEmptyEntry={createEmptyExperience}
+          FormComponent={LeadershipForm}
+          onSave={leadership.save}
+          onDelete={leadership.remove}
+          onToggleHidden={leadership.toggleHidden}
+          isOpen={openSection === "leadership"}
+          onToggle={() => toggleSection("leadership")}
+        />
+        <EntrySection
+          title="Skills & Interests"
+          tag="recommended"
+          addLabel="Skill category"
+          icon={<StarsIcon />}
+          entries={skills.entries}
+          getLabel={(entry) => entry.label}
+          createEmptyEntry={createEmptySkill}
+          FormComponent={SkillForm}
+          onSave={skills.save}
+          onDelete={skills.remove}
+          onToggleHidden={skills.toggleHidden}
+          isOpen={openSection === "skills"}
+          onToggle={() => toggleSection("skills")}
+        />
       </div>
       <section className="preview-panel" aria-label="CV preview">
-        <p>Preview coming in Task 4</p>
+        <CVPreview
+          generalInfo={generalInfo}
+          education={education.entries}
+          experience={experience.entries}
+          leadership={leadership.entries}
+          skills={skills.entries}
+        />
       </section>
     </main>
   );

@@ -2,7 +2,7 @@ import ChevronIcon from "./ChevronIcon";
 import "../styles/card.css";
 import "../styles/accordion.css";
 
-function AccordionSection({ title, icon, isOpen, onToggle, children }) {
+function AccordionSection({ title, tag, icon, isOpen, onToggle, children }) {
   return (
     <section className="card accordion">
       <h2>
@@ -15,6 +15,7 @@ function AccordionSection({ title, icon, isOpen, onToggle, children }) {
           <span className="accordion-title">
             {icon}
             {title}
+            {tag && <span className="field-tag">{tag}</span>}
           </span>
           <ChevronIcon />
         </button>

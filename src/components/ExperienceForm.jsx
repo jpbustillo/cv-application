@@ -2,7 +2,19 @@ import useDraft from "../hooks/useDraft";
 import FormField from "./FormField";
 import FormActions from "./FormActions";
 
-function ExperienceForm({ entry, isNew, onSave, onCancel, onDelete }) {
+const DEFAULT_LABELS = {
+  company: "Company Name",
+  position: "Position Title",
+};
+
+function ExperienceForm({
+  entry,
+  isNew,
+  onSave,
+  onCancel,
+  onDelete,
+  labels = DEFAULT_LABELS,
+}) {
   const [draft, handleChange] = useDraft(entry);
 
   function handleSubmit(e) {
@@ -13,19 +25,19 @@ function ExperienceForm({ entry, isNew, onSave, onCancel, onDelete }) {
   return (
     <form className="form-stack" onSubmit={handleSubmit}>
       <FormField
-        label="Company name"
+        label={labels.company}
         name="company"
         value={draft.company}
         onChange={handleChange}
-        placeholder="Enter company name"
+        placeholder={`Enter ${labels.company.toLowerCase()}`}
         required
       />
       <FormField
-        label="Position Title"
+        label={labels.position}
         name="position"
         value={draft.position}
         onChange={handleChange}
-        placeholder="Enter position title"
+        placeholder={`Enter ${labels.position.toLowerCase()}`}
         required
       />
       <div className="form-row">
@@ -58,7 +70,7 @@ function ExperienceForm({ entry, isNew, onSave, onCancel, onDelete }) {
         name="description"
         value={draft.description}
         onChange={handleChange}
-        placeholder="Enter description"
+        placeholder="Enter one bullet point per line"
         multiline
       />
 
