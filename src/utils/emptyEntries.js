@@ -22,3 +22,12 @@ export function createEmptyExperience() {
     hidden: false,
   };
 }
+
+export function createEmptySkill() {
+  return {
+    id: crypto.randomUUID(),
+    label: "",
+    value: "",
+    hidden: false,
+  };
+}
