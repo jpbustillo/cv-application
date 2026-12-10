@@ -14,3 +14,7 @@ export function toggleEntryHidden(list, id) {
     item.id === id ? { ...item, hidden: !item.hidden } : item,
   );
 }
+
+export function getVisibleEntries(entries) {
+  return entries.filter((entry) => !entry.hidden);
+}
