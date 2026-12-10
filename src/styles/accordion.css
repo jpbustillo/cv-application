@@ -1,44 +1,44 @@
 .accordion h2 {
-    margin: 0;
+  margin: 0;
 }
 
 .accordion-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 0;
-    font: inherit;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: inherit;
-    text-align: left;
-    background: none;
-    border: none;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .accordion-title {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .accordion-title svg {
-    width: 1.5rem;
-    height: 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .accordion-toggle > svg {
-    width: 1rem;
-    height: 1rem;
-    transition: transform 0.2 ease;
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2 ease;
 }
 
 .accordion-toggle[aria-expanded="true"] > svg {
-    transform: rotate(180deg);
+  transform: rotate(180deg);
 }
 
 .accordion-body {
-    margin-top: var(--space-2);
+  margin-top: var(--space-2);
 }

@@ -31,7 +31,13 @@ function EntrySection({
   }
 
   return (
-    <AccordionSection title={title} tag={tag} icon={icon} isOpen={isOpen} onToggle={onToggle}>
+    <AccordionSection
+      title={title}
+      tag={tag}
+      icon={icon}
+      isOpen={isOpen}
+      onToggle={onToggle}
+    >
       {editingEntry ? (
         <FormComponent
           entry={editingEntry}
