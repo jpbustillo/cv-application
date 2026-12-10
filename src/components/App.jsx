@@ -73,6 +73,8 @@ function App() {
         />
         <EntrySection
           title="Leadership & Activities"
+          tag="optional"
+          addLabel="Activity"
           icon={<UsersIcon />}
           entries={leadership.entries}
           getLabel={(entry) => entry.company}
@@ -86,6 +88,8 @@ function App() {
         />
         <EntrySection
           title="Skills & Interests"
+          tag="recommended"
+          addLabel="Skill category"
           icon={<StarsIcon />}
           entries={skills.entries}
           getLabel={(entry) => entry.label}
