@@ -1,16 +1,39 @@
-# React + Vite
+# CV Builder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A CV builder where you fill in your details on the left and see a
+formatted, A4-sized CV update on the right. Built as part of The Odin
+Project's React course.
 
-Currently, two official plugins are available:
+**[Live demo](https://cv-application-flame-nu.vercel.app/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![CV Builder screenshot](docs/screenshot.jpeg)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Personal Details, Education, Experience, Leadership & Activities,
+  and Skills & Interests sections
+- Add, edit, hide, and delete entries in each list section
+- Live preview in a Harvard-style, single-column layout
+- Responsive layout that stacks on small screens
 
-## Expanding the ESLint configuration
+# Design notes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Personal Details updates live as you type, by design.** It has no
+  Submit button; its fields are always open and write straight to the
+  preview.
+- Education, Experience, and Leadership entries use a draft copy while
+  you edit. Save applies your changes; Cancel discards them.
+
+# Built with
+
+React, Vite, JavaScript (JSX), and plain CSS
+
+## Run locally
+
+```
+bash
+git clone https://github.com/jpbustillo/cv-application.git
+cd cv-application
+npm install
+npm run dev
+```
