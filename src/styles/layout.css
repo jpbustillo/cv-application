@@ -37,7 +37,7 @@
   .preview-panel {
     min-height: 0;
     overflow-y: auto;
-    padding: 4px;
+    padding: 4px var(--space-2) 4px 4px;
     scrollbar-width: thin;
     scrollbar-color: var(--color-border) transparent;
   }
