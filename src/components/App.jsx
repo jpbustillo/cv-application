@@ -24,6 +24,7 @@ function App() {
     email: "",
     phone: "",
     address: "",
+    link: "",
   });
   const education = useEntries();
   const experience = useEntries();

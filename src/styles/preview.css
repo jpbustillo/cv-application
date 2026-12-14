@@ -37,6 +37,11 @@
   font-size: calc(9.5 * var(--pt));
 }
 
+.cv-contact a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .cv-section {
   margin-bottom: calc(12 * var(--pt));
 }
