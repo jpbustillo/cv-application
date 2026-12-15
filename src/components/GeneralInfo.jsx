@@ -40,7 +40,7 @@ function GeneralInfo({ info, onChange }) {
           value={info.address}
           onChange={handleChange}
         />
-        <FormField 
+        <FormField
           label="GitHub / Portfolio"
           tag="optional"
           name="link"
