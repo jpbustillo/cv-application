@@ -1,24 +1,17 @@
+import CVHeader from "./CVHeader";
+import CVSummarySection from "./CVSummarySection";
 import CVEducationSection from "./CVEducationSection";
 import CVRoleSection from "./CVRoleSection";
 import CVSkillsSection from "./CVSkillsSection";
 import "../styles/preview.css";
 
-function CVPreview({ generalInfo, education, experience, leadership, skills }) {
-  const contactDetails = [
-    generalInfo.email,
-    generalInfo.phone,
-    generalInfo.address,
-  ].filter(Boolean);
+function CVPreview({ generalInfo, summary, education, experience, leadership, skills }) {
+  
 
   return (
     <article className="cv">
-      <header className="cv-header">
-        {generalInfo.name && <h1>{generalInfo.name}</h1>}
-        {contactDetails.length > 0 && (
-          <p className="cv-contact">{contactDetails.join(" | ")}</p>
-        )}
-      </header>
-
+      <CVHeader info={generalInfo} />
+      <CVSummarySection summary={summary} />
       <CVEducationSection entries={education} />
       <CVRoleSection title="Experience" entries={experience} />
       <CVRoleSection title="Leadership & Activities" entries={leadership} />
