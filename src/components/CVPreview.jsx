@@ -5,9 +5,14 @@ import CVRoleSection from "./CVRoleSection";
 import CVSkillsSection from "./CVSkillsSection";
 import "../styles/preview.css";
 
-function CVPreview({ generalInfo, summary, education, experience, leadership, skills }) {
-  
-
+function CVPreview({
+  generalInfo,
+  summary,
+  education,
+  experience,
+  leadership,
+  skills,
+}) {
   return (
     <article className="cv">
       <CVHeader info={generalInfo} />
