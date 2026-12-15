@@ -17,6 +17,7 @@ import {
   createEmptyExperience,
   createEmptySkill,
 } from "../utils/emptyEntries";
+import ProfessionalSummary from "./ProfessionalSummary";
 
 function App() {
   const [generalInfo, setGeneralInfo] = useState({
@@ -26,6 +27,7 @@ function App() {
     address: "",
     link: "",
   });
+  const [summary, setSummary] = useState("");
   const education = useEntries();
   const experience = useEntries();
   const leadership = useEntries();
@@ -46,6 +48,7 @@ function App() {
         <h1>CV Builder</h1>
 
         <GeneralInfo info={generalInfo} onChange={updateGeneralInfo} />
+        <ProfessionalSummary summary={summary} onChange={setSummary} />
         <EntrySection
           title="Education"
           icon={<GraduationCapIcon />}
@@ -106,6 +109,7 @@ function App() {
       <section className="preview-panel" aria-label="CV preview">
         <CVPreview
           generalInfo={generalInfo}
+          summary={summary}
           education={education.entries}
           experience={experience.entries}
           leadership={leadership.entries}

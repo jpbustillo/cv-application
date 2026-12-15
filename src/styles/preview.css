@@ -32,6 +32,11 @@
   margin: 0 0 calc(3 * var(--pt));
 }
 
+.cv-summary {
+  margin: 0;
+  text-align: justify;
+}
+
 .cv-contact {
   margin: 0;
   font-size: calc(9.5 * var(--pt));
