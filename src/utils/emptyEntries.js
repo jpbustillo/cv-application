@@ -31,3 +31,7 @@ export function createEmptySkill() {
     hidden: false,
   };
 }
+
+export function createEmptyBullet() {
+  return { id: crypto.randomUUID(), text: "" };
+}
