@@ -1,4 +1,5 @@
 import useDraft from "../hooks/useDraft";
+import BulletEditor from "./BulletEditor";
 import FormField from "./FormField";
 import FormActions from "./FormActions";
 
@@ -15,11 +16,14 @@ function ExperienceForm({
   onDelete,
   labels = DEFAULT_LABELS,
 }) {
-  const [draft, handleChange] = useDraft(entry);
+  const [draft, handleChange, setField] = useDraft(entry);
 
   function handleSubmit(e) {
     e.preventDefault();
-    onSave(draft);
+    onSave({
+      ...draft,
+      bullets: draft.bullets.filter((bullet) => bullet.text.trim()),
+    });
   }
 
   return (
@@ -64,14 +68,11 @@ function ExperienceForm({
         onChange={handleChange}
         placeholder="Enter location"
       />
-      <FormField
+      <BulletEditor
         label="Description"
         tag="optional"
-        name="description"
-        value={draft.description}
-        onChange={handleChange}
-        placeholder="Enter one bullet point per line"
-        multiline
+        bullets={draft.bullets}
+        onChange={(bullets) => setField("bullets", bullets)}
       />
 
       <FormActions

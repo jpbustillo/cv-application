@@ -18,7 +18,7 @@ export function createEmptyExperience() {
     startDate: "",
     endDate: "",
     location: "",
-    description: "",
+    bullets: [createEmptyBullet()],
     hidden: false,
   };
 }
