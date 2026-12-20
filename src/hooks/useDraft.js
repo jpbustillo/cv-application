@@ -3,12 +3,15 @@ import { useState } from "react";
 function useDraft(initialEntry) {
   const [draft, setDraft] = useState(initialEntry);
 
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setDraft((prev) => ({ ...prev, [name]: value }));
+  function setField(name, value) {
+    setDraft((prev) => ({ ...prev, [name]: value }))
   }
 
-  return [draft, handleChange];
+  function handleChange(e) {
+    setField(e.target.name, e.target.value);
+  }
+
+  return [draft, handleChange, setField];
 }
 
 export default useDraft;

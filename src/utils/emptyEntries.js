@@ -18,7 +18,7 @@ export function createEmptyExperience() {
     startDate: "",
     endDate: "",
     location: "",
-    description: "",
+    bullets: [createEmptyBullet()],
     hidden: false,
   };
 }
@@ -30,4 +30,8 @@ export function createEmptySkill() {
     value: "",
     hidden: false,
   };
+}
+
+export function createEmptyBullet() {
+  return { id: crypto.randomUUID(), text: "" };
 }

@@ -1,6 +1,6 @@
 import CVEntry from "./CVEntry";
 import { getVisibleEntries } from "../utils/entries";
-import { formatDateRange, splitLines } from "../utils/formatters";
+import { formatDateRange } from "../utils/formatters";
 
 function CVRoleSection({ title, entries }) {
   const visibleEntries = getVisibleEntries(entries);
@@ -16,7 +16,7 @@ function CVRoleSection({ title, entries }) {
           location={entry.location}
           subtitle={<strong>{entry.position}</strong>}
           dates={formatDateRange(entry.startDate, entry.endDate)}
-          bullets={splitLines(entry.description)}
+          bullets={entry.bullets}
         />
       ))}
     </section>

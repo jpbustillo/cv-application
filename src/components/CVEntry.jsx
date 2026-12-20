@@ -17,8 +17,8 @@ function CVEntry({ title, location, subtitle, dates, bullets = [] }) {
 
       {bullets.length > 0 && (
         <ul className="cv-bullets">
-          {bullets.map((line, index) => (
-            <li key={index}>{line}</li>
+          {bullets.map((bullet) => (
+            <li key={bullet.id}>{bullet.text}</li>
           ))}
         </ul>
       )}

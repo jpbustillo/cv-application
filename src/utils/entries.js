@@ -5,6 +5,12 @@ export function upsertEntry(list, entry) {
     : [...list, entry];
 }
 
+export function insertEntryAfter(list, afterId, entry) {
+  const index = list.findIndex((item) => item.id === afterId);
+  if (index === -1) return [...list, entry];
+  return [...list.slice(0, index + 1), entry, ...list.slice(index + 1)];
+}
+
 export function removeEntry(list, id) {
   return list.filter((item) => item.id !== id);
 }
