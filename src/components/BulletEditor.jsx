@@ -1,12 +1,27 @@
+import { useRef } from "react";
 import TrashIcon from "./TrashIcon";
 import { createEmptyBullet } from "../utils/emptyEntries";
-import { upsertEntry, removeEntry } from "../utils/entries";
+import { upsertEntry, removeEntry, insertEntryAfter } from "../utils/entries";
 import "../styles/forms.css";
 import "../styles/buttons.css";
 
 function BulletEditor({ label, tag, bullets, onChange }) {
   function handleTextChange(bullet, text) {
     onChange(upsertEntry(bullets, { ...bullet, text }));
+  }
+
+  const focusId = useRef(null);
+
+  function addBullet(afterId) {
+    const bullet = createEmptyBullet();
+    focusId.current = bullet.id;
+    onChange(insertEntryAfter(bullets, afterId, bullet));
+  }
+
+  function handleKeyDown(e, bullet) {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    addBullet(bullet.id);
   }
 
   return (
@@ -20,11 +35,18 @@ function BulletEditor({ label, tag, bullets, onChange }) {
         {bullets.map((bullet, index) => (
           <li key={bullet.id} className="bullet-row">
             <input
+              ref={(element) => {
+                if (element && bullet.id === focusId.current) {
+                  element.focus();
+                  focusId.current = null;
+                }
+              }}
               text="text"
               aria-label={`Bullet ${index + 1}`}
               placeholder="Describe a task or achievement"
               value={bullet.text}
               onChange={(e) => handleTextChange(bullet, e.target.value)}
+              onKeyDown={(e) => handleKeyDown(e, bullet)}
             />
             <button
               type="button"
@@ -41,7 +63,7 @@ function BulletEditor({ label, tag, bullets, onChange }) {
       <button
         type="button"
         className="btn btn-secondary"
-        onClick={() => onChange([...bullets, createEmptyBullet()])}
+        onClick={() => addBullet(bullets.at(-1)?.id)}
       >
         + Add another bullet
       </button>
