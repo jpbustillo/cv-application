@@ -1,13 +1,7 @@
 import { useRef } from "react";
 import TrashIcon from "./TrashIcon";
-import ArrowUpIcon from "./icons/ArrowUpIcon";
 import { createEmptyBullet } from "../utils/emptyEntries";
-import {
-  upsertEntry,
-  removeEntry,
-  moveItem,
-  insertEntryAfter,
-} from "../utils/entries";
+import { upsertEntry, removeEntry, insertEntryAfter } from "../utils/entries";
 import "../styles/forms.css";
 import "../styles/buttons.css";
 
@@ -22,10 +16,6 @@ function BulletEditor({ label, tag, bullets, onChange }) {
     const bullet = createEmptyBullet();
     focusId.current = bullet.id;
     onChange(insertEntryAfter(bullets, afterId, bullet));
-  }
-
-  function handleMove(index, direction) {
-    onChange(moveItem(bullets, index, direction));
   }
 
   function handleKeyDown(e, bullet) {
@@ -66,26 +56,6 @@ function BulletEditor({ label, tag, bullets, onChange }) {
             >
               <TrashIcon />
             </button>
-            <div className="bullet-move">
-              <button
-                type="button"
-                className="btn-move"
-                onClick={() => handleMove(index, -1)}
-                disabled={index === 0}
-                aria-label={`Move bullet ${index + 1} up`}
-              >
-                <ArrowUpIcon />
-              </button>
-              <button
-                type="button"
-                className="btn-move btn-move-down"
-                onClick={() => handleMove(index, 1)}
-                disabled={index === bullets.length - 1}
-                aria-label={`Move bullet ${index + 1} down`}
-              >
-                <ArrowUpIcon />
-              </button>
-            </div>
           </li>
         ))}
       </ul>
